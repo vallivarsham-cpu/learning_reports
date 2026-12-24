@@ -1,5 +1,3 @@
-# Employee Management System
-
 class Department:
     def __init__(self, department_name):
         self.department_name = department_name
