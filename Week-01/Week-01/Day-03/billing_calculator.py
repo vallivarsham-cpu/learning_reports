@@ -1,14 +1,39 @@
-Python 3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)] on win32
-Enter "help" below or click "Help" above for more information.
->>> 
-= RESTART: C:/Users/valli/AppData/Local/Programs/Python/Python314/billing_calculator.py
-===== BILLING CALCULATOR =====
-Enter product price: 1000
-Enter quantity: 4
+# Billing and Discount Calculator
 
-===== CUSTOMER BILL =====
-Price: 1000.0
-Quantity: 4
-Total Amount: 4000.0
-Discount: 400.0
-Final Amount: 3600.0
+def calculate_total(price: float, quantity: int) -> float:
+    return price * quantity
+
+
+def calculate_discount(total: float) -> float:
+    if total >= 5000:
+        return total * 0.20
+    elif total >= 3000:
+        return total * 0.10
+    elif total >= 1000:
+        return total * 0.05
+    else:
+        return 0.0
+
+
+def generate_bill(price: float, quantity: int) -> None:
+    total = calculate_total(price, quantity)
+    discount = calculate_discount(total)
+    final_amount = total - discount
+
+    print("\n===== CUSTOMER BILL =====")
+    print("Price:", price)
+    print("Quantity:", quantity)
+    print("Total Amount:", total)
+    print("Discount:", discount)
+    print("Final Amount:", final_amount)
+
+
+print("===== BILLING CALCULATOR =====")
+
+price = float(input("Enter product price: "))
+quantity = int(input("Enter quantity: "))
+
+if price <= 0 or quantity <= 0:
+    print("Enter valid positive values.")
+else:
+    generate_bill(price, quantity)
