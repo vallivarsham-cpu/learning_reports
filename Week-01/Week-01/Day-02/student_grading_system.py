@@ -1,5 +1,3 @@
-# Student Grading System
-
 students = {}
 unique_names = set()
 
