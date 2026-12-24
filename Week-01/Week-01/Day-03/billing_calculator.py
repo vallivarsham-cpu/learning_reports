@@ -1,5 +1,3 @@
-# Billing and Discount Calculator
-
 def calculate_total(price: float, quantity: int) -> float:
     return price * quantity
 
